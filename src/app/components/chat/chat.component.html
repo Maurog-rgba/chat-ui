@@ -1,0 +1,108 @@
+<div class="flex flex-col h-screen bg-gray-900 text-gray-200 font-sans">
+  <!-- Cabeçalho -->
+  <header
+    class="bg-gray-800 shadow-md p-4 flex items-center border-b border-gray-700"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="text-blue-400 mr-3 h-6 w-6"
+    >
+      <path d="M12 8V4H8" />
+      <rect x="4" y="4" width="16" height="16" rx="2" />
+      <path d="M2 14h2" />
+      <path d="M20 14h2" />
+      <path d="M15 13v2a2 2 0 0 0 2 2h2v-2a2 2 0 0 0-2-2Z" />
+      <path d="M15 7h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2Z" />
+    </svg>
+    <h1 class="text-xl font-semibold text-gray-100">Chat com API FastAPI</h1>
+  </header>
+
+  <!-- Container das mensagens do chat -->
+  <main #chatContainer class="flex-1 overflow-y-auto p-6">
+    <div class="flex flex-col space-y-5">
+      @for (message of messages(); track $index) {
+      <div
+        class="flex items-start"
+        [class.justify-end]="message.author === 'user'"
+      >
+        <div
+          class="p-4 rounded-2xl max-w-xl lg:max-w-2xl"
+          [class.bg-blue-600]="message.author === 'user'"
+          [class.text-white]="message.author === 'user'"
+          [class.rounded-br-none]="message.author === 'user'"
+          [class.bg-gray-700]="message.author === 'bot'"
+          [class.text-gray-200]="message.author === 'bot'"
+          [class.rounded-bl-none]="message.author === 'bot'"
+        >
+          <p class="whitespace-pre-wrap text-base">{{ message.text }}</p>
+        </div>
+      </div>
+      } @if (isLoading()) {
+      <div class="flex items-start">
+        <div
+          class="p-4 rounded-2xl max-w-lg bg-gray-700 text-gray-200 rounded-bl-none"
+        >
+          <div class="flex items-center space-x-2">
+            <span
+              class="w-2 h-2 bg-gray-400 rounded-full animate-pulse"
+              style="animation-delay: -0.3s"
+            ></span>
+            <span
+              class="w-2 h-2 bg-gray-400 rounded-full animate-pulse"
+              style="animation-delay: -0.15s"
+            ></span>
+            <span class="w-2 h-2 bg-gray-400 rounded-full animate-pulse"></span>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </main>
+
+  <!-- Formulário de entrada de texto -->
+  <footer class="p-4 bg-gray-900/80 backdrop-blur-sm border-t border-gray-700">
+    <form
+      (ngSubmit)="sendMessage()"
+      class="max-w-4xl mx-auto flex items-center space-x-3"
+    >
+      <input
+        type="text"
+        [(ngModel)]="prompt"
+        name="prompt"
+        placeholder="Digite sua mensagem aqui..."
+        (keyup.enter)="sendMessage()"
+        class="flex-1 bg-gray-700 text-gray-200 p-3 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+        autocomplete="off"
+      />
+      <button
+        type="submit"
+        [disabled]="!prompt().trim() || isLoading()"
+        class="bg-blue-600 text-white rounded-lg p-3 disabled:bg-gray-500 disabled:cursor-not-allowed hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900"
+        aria-label="Enviar mensagem"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </footer>
+</div>
